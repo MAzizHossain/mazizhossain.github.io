@@ -2,73 +2,43 @@
 <html lang="en">
 
 <head>
-
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Mohammed Aziz Hossain</title>
+  <meta name="description" content="Personal site of Mohammed Aziz Hossain — researcher, teacher, and gamer.">
 
-  <meta
-    name="description"
-    content="Personal site of Mohammed Aziz Hossain — researcher, teacher, and gamer."
-  >
+  <!-- Link preview when the site is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohammed Aziz Hossain">
+  <meta property="og:description" content="Personal site of Mohammed Aziz Hossain — researcher, teacher, and gamer.">
+  <meta property="og:image" content="https://mazizhossain.github.io/profile.jpg">
+  <meta property="og:url" content="https://mazizhossain.github.io/">
+  <meta name="twitter:card" content="summary">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  >
-
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   >
 
-  <link
-    rel="stylesheet"
-    href="style.css"
-  >
+  <link rel="stylesheet" href="style.css">
 
-<script data-goatcounter="https://natsu1055.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://natsu1055.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-
 
 <body>
 
-<a
-  class="skip-link"
-  href="#main"
->
-  Skip to content
-</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
 
-<!-- =====================================================
-     Navigation
-     ===================================================== -->
-
-<header
-  class="sidebar"
-  id="site-header"
-></header>
+<!-- Navigation (rendered by script.js) -->
+<header class="sidebar" id="site-header"></header>
 
 
-<!-- =====================================================
-     Site updates (fixed to the left edge of the viewport)
-     ===================================================== -->
-
-<aside
-  class="side-updates"
-  aria-label="Site updates"
->
-
-  <!-- Mobile drawer toggle (hidden on desktop via CSS) -->
+<!-- Site updates (fixed to the left edge on wide screens, a drawer below 1240px) -->
+<aside class="side-updates" aria-label="Site updates">
 
   <button
     class="updates-drawer-toggle"
@@ -81,185 +51,65 @@
     <span aria-hidden="true">→</span>
   </button>
 
-
   <div id="site-updates-content">
 
-  <!-- News -->
+    <div class="info-panel">
+      <button class="info-toggle" type="button" aria-expanded="false" aria-controls="news-panel">
+        News
+      </button>
 
-  <div class="info-panel">
+      <div class="info-content" id="news-panel" hidden>
 
-    <button
-      class="info-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="news-panel"
-    >
-      News
-    </button>
+        <article class="news-entry">
+          <time class="news-date" datetime="2026-10">October 2026</time>
+          <p class="news-text">
+            Playing around with Sequencing data across cellular and animal models
+          </p>
+        </article>
 
+        <article class="news-entry">
+          <time class="news-date" datetime="2026-09">September 2026</time>
+          <p class="news-text">
+            Still looking for evidence of disturbance.
+            Nothing conclusive yet.
+          </p>
+        </article>
 
-    <div
-      class="info-content"
-      id="news-panel"
-      hidden
-    >
+      </div>
+    </div>
 
-      <article class="news-entry">
+    <div class="info-panel">
+      <button class="info-toggle" type="button" aria-expanded="false" aria-controls="currently-panel">
+        Current progress
+      </button>
 
-        <time
-          class="news-date"
-          datetime="2026-09"
-        >
-          October 2026
-        </time>
-
-        <p class="news-text">
-          Playing around with Sequencing data across cellular and animal models
+      <div class="info-content" id="currently-panel" hidden>
+        <p class="status-text">
+          Reaching out to pharmaceutical companies and biotech venture capitalists
+          to fund a research project I am interested in.
         </p>
-
-      </article>
-
-
-      <article class="news-entry">
-
-        <time
-          class="news-date"
-          datetime="2026-09"
-        >
-          September 2026
-        </time>
-
-        <p class="news-text">
-          Still looking for evidence of disturbance.
-          Nothing conclusive yet.
-        </p>
-
-      </article>
-
+      </div>
     </div>
 
   </div>
-
-
-  <!-- Current progress -->
-
-  <div class="info-panel">
-
-    <button
-      class="info-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="currently-panel"
-    >
-      Current progress
-    </button>
-
-
-    <div
-      class="info-content"
-      id="currently-panel"
-      hidden
-    >
-
-      <p class="status-text">
-        Reaching out to pharmaceutical companies and biotech venture capitalists 
-        to fund a research project I am interested in.
-      </p>
-
-    </div>
-
-  </div>
-
-  </div>
-
 
 </aside>
 
 
-<!-- =====================================================
-     Home page
-     ===================================================== -->
+<main id="main" class="content home-content">
 
-<main
-  id="main"
-  class="content home-content"
->
-
-
-  <!-- ===================================================
-       Hero
-       =================================================== -->
-
-  <section
-    class="hero"
-    aria-labelledby="hero-name"
-  >
-
-
-    <!-- Profile photo -->
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-name">
 
     <div class="hero-photo">
-
-      <img
-        src="profile.jpg"
-        alt="Photo of Aziz Hossain"
-        class="profile-photo"
-      >
-
-
-      <!-- Links directly underneath photo -->
-
-      <div class="hero-links">
-
-        <a href="cv.pdf">
-          CV
-        </a>
-
-        <a
-          href="https://github.com/MAzizHossain"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/aziz2077"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LinkedIn
-        </a>
-
-        <a
-          href="https://scholar.google.com/citations?user=eGO1N70AAAAJ&hl=en&authuser=3"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Google Scholar
-        </a>
-
-        <!-- NEW: link to the lab page. Change the href to match where AzizLab lives. -->
-        <a href="https://mazizhossain.github.io/AzizLab/">
-          Lab
-        </a>
-
-      </div>
-
+      <img src="profile.jpg" alt="Photo of Aziz Hossain" class="profile-photo">
     </div>
-
-
-    <!-- Hero text -->
 
     <div class="hero-text">
 
-      <h1
-        class="hero-name"
-        id="hero-name"
-      >
-        Mohammed Aziz Hossain
-      </h1>
+      <h1 class="hero-name" id="hero-name">Mohammed Aziz Hossain</h1>
 
+      <p class="hero-role">Researcher, teacher, and gamer</p>
 
       <p class="hero-tagline">
         Naturally curious, usually found tinkering in a lab,
@@ -267,179 +117,116 @@
         video games.
       </p>
 
-
-      <p> 
-        I am interested in understanding how biological systems work and how their interactions shape the world around them.
-        I enjoy research, exploring new ideas, and unwinding with movies, books, and video games.
-
+      <p class="hero-bio">
+        I am interested in understanding how biological systems work and how
+        their interactions shape the world around them. I enjoy research,
+        exploring new ideas, and unwinding with movies, books, and video games.
       </p>
+
+      <div class="hero-links">
+        <a href="cv.pdf">CV</a>
+        <a href="https://github.com/MAzizHossain" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/aziz2077" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=eGO1N70AAAAJ&hl=en&authuser=3" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      </div>
 
     </div>
 
   </section>
 
 
-  <!-- ===================================================
-       Explore
-       =================================================== -->
+  <!-- Featured: AzizLab -->
+  <a class="lab-card" href="https://mazizhossain.github.io/AzizLab/">
 
-  <section
-    class="explore"
-    aria-labelledby="explore-heading"
-  >
+    <div class="lab-body">
+      <span class="lab-title">AzizLab</span>
 
-    <h2
-      class="section-label"
-      id="explore-heading"
-    >
-      Explore
-    </h2>
+      <span class="lab-desc">
+        My molecular and cellular research workspace: lab inventory,
+        CRISPR and base-editing simulations, and a research showcase.
+      </span>
 
+      <span class="lab-chips">
+        <span class="lab-chip">CRISPR / Base Editing</span>
+        <span class="lab-chip">Zebrafish Bio-Imaging</span>
+        <span class="lab-chip">Phage &amp; AMR Dynamics</span>
+      </span>
+    </div>
+
+    <span class="lab-arrow" aria-hidden="true">→</span>
+
+  </a>
+
+
+  <!-- Explore -->
+  <section class="explore" aria-labelledby="explore-heading">
+
+    <h2 class="section-label" id="explore-heading">Explore</h2>
 
     <div class="row-list">
 
-
-      <!-- Publications -->
-
       <article class="row">
-
         <div class="row-head">
-
-          <span class="row-title">
-
-            <a href="publications.html">
-              Publications
-            </a>
-
-          </span>
-
+          <span class="row-title"><a href="publications.html">Publications</a></span>
         </div>
-
         <p class="row-desc">
           A list of things I have researched, written,
           and somehow convinced other people to publish.
         </p>
-
       </article>
 
-
-      <!-- Teaching -->
-
       <article class="row">
-
         <div class="row-head">
-
-          <span class="row-title">
-
-            <a href="teaching.html">
-              Teaching
-            </a>
-
-          </span>
-
+          <span class="row-title"><a href="teaching.html">Teaching</a></span>
         </div>
-
         <p class="row-desc">
           A collection of scientific rabbit holes,
           questionable reading choices, and books I
           probably did not need to read.
         </p>
-
       </article>
 
-
-      <!-- Gaming -->
-
       <article class="row">
-
         <div class="row-head">
-
-          <span class="row-title">
-
-            <a href="gaming.html">
-              Gaming
-            </a>
-
-          </span>
-
+          <span class="row-title"><a href="gaming.html">Gaming</a></span>
         </div>
-
         <p class="row-desc">
           Games I have played, games I fell in love with,
           and compelling evidence of hours I sacrificed
           to them.
         </p>
-
       </article>
 
-
-      <!-- Gallery -->
-
       <article class="row">
-
         <div class="row-head">
-
-          <span class="row-title">
-
-            <a href="gallery.html">
-              Gallery
-            </a>
-
-          </span>
-
+          <span class="row-title"><a href="gallery.html">Gallery</a></span>
         </div>
-
         <p class="row-desc">
           Just a collection of things I found interesting.
           Interpret them at your own peril.
         </p>
-
       </article>
 
-
-      <!-- Contact -->
-
       <article class="row">
-
         <div class="row-head">
-
-          <span class="row-title">
-
-            <a href="contact.html">
-              Contact
-            </a>
-
-          </span>
-
+          <span class="row-title"><a href="contact.html">Contact</a></span>
         </div>
-
         <p class="row-desc">
           How to find me (without a search party).
         </p>
-
       </article>
-
 
     </div>
 
   </section>
 
-
 </main>
 
 
-<!-- =====================================================
-     Footer
-     ===================================================== -->
-
-<footer
-  class="site-footer"
-  id="site-footer"
-></footer>
-
+<!-- Footer (rendered by script.js) -->
+<footer class="site-footer" id="site-footer"></footer>
 
 <script src="script.js"></script>
 
 </body>
-
 </html>
