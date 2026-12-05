@@ -8,7 +8,8 @@ var NAV_ITEMS = [
   { href: "gaming.html", label: "Gaming", section: "gaming" },
   { href: "teaching.html", label: "Teaching" },
   { href: "gallery.html", label: "Gallery" },
-  { href: "contact.html", label: "Contact" }
+  { href: "contact.html", label: "Contact" },
+  { href: "https://mazizhossain.github.io/AzizLab/", label: "Lab" }
 ];
 
 var SITE_NAME = "Mohammed Aziz Hossain";
@@ -17,6 +18,10 @@ var FOOTER_HTML =
   "<p>&copy; 2026 Aziz Hossain. Built with GitHub Pages.</p>";
 
 var THEME_KEY = "site-theme";
+
+// Width below which the News / Current progress panel becomes a drawer.
+// Keep this in sync with the max-width breakpoint in style.css.
+var UPDATES_DRAWER_QUERY = "(max-width: 1240px)";
 
 
 // =========================================================
@@ -51,14 +56,11 @@ function applyTheme(theme) {
 
   if (btn) {
     btn.textContent = theme === "dark" ? "Light" : "Dark";
-    btn.setAttribute(
-      "aria-pressed",
-      theme === "dark" ? "true" : "false"
-    );
+    btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   }
 }
 
-// Initial theme application before DOM loads to prevent page flickering
+// Apply the theme immediately to prevent a flash on load
 applyTheme(preferredTheme());
 
 
@@ -73,17 +75,17 @@ function currentPage() {
 
 
 // =========================================================
-// Header Renderer
+// Header renderer
 // =========================================================
 
 function renderHeader() {
   var page = currentPage();
 
   var links = NAV_ITEMS.map(function (item) {
-    var activeClass = item.href === page ? 'class="active"' : '';
-    var sectionAttr = item.section ? `data-section="${item.section}"` : '';
+    var activeClass = item.href === page ? 'class="active"' : "";
+    var sectionAttr = item.section ? 'data-section="' + item.section + '"' : "";
 
-    return `<a href="${item.href}" ${activeClass} ${sectionAttr}>${item.label}</a>`;
+    return '<a href="' + item.href + '" ' + activeClass + " " + sectionAttr + ">" + item.label + "</a>";
   }).join("\n    ");
 
   return `
@@ -110,14 +112,14 @@ function renderHeader() {
 function renderThemeTab() {
   return (
     '<button class="theme-tab" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch color theme">' +
-    'Dark' +
-    '</button>'
+    "Dark" +
+    "</button>"
   );
 }
 
 
 // =========================================================
-// Mobile Navigation Toggle
+// Mobile navigation toggle
 // =========================================================
 
 function initToggle() {
@@ -132,10 +134,7 @@ function initToggle() {
     event.stopPropagation();
     var isOpen = links.classList.toggle("open");
 
-    toggle.setAttribute(
-      "aria-expanded",
-      isOpen ? "true" : "false"
-    );
+    toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
   });
 
   links.querySelectorAll("a").forEach(function (link) {
@@ -159,10 +158,7 @@ function initToggle() {
   });
 
   document.addEventListener("keydown", function (event) {
-    if (
-      event.key === "Escape" &&
-      links.classList.contains("open")
-    ) {
+    if (event.key === "Escape" && links.classList.contains("open")) {
       links.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
       toggle.focus();
@@ -172,7 +168,7 @@ function initToggle() {
 
 
 // =========================================================
-// Theme Toggle Handler
+// Theme toggle handler
 // =========================================================
 
 function initThemeToggle() {
@@ -202,7 +198,7 @@ function initThemeToggle() {
 
 
 // =========================================================
-// Expandable News / Currently panels
+// Expandable News / Current progress panels
 // =========================================================
 
 function initInfoPanels() {
@@ -223,10 +219,7 @@ function initInfoPanels() {
 
       var isOpen = button.getAttribute("aria-expanded") === "true";
 
-      button.setAttribute(
-        "aria-expanded",
-        isOpen ? "false" : "true"
-      );
+      button.setAttribute("aria-expanded", isOpen ? "false" : "true");
 
       panel.hidden = isOpen;
     });
@@ -235,7 +228,7 @@ function initInfoPanels() {
 
 
 // =========================================================
-// Mobile News / Current Progress drawer
+// Updates drawer (News / Current progress on narrower screens)
 // =========================================================
 
 function initUpdatesDrawer() {
@@ -251,10 +244,7 @@ function initUpdatesDrawer() {
   toggle.addEventListener("click", function () {
     var isOpen = drawer.classList.toggle("updates-open");
 
-    toggle.setAttribute(
-      "aria-expanded",
-      isOpen ? "true" : "false"
-    );
+    toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
 
     toggle.setAttribute(
       "aria-label",
@@ -269,9 +259,8 @@ function initUpdatesDrawer() {
 
 
 // =========================================================
-// Dim the drawer tab only when it overlaps text (mobile only,
-// and only while the drawer is closed — once open, the panel
-// covering content is expected, so no dimming there).
+// Dim the drawer tab only when it sits on top of text
+// (drawer mode only, and only while the drawer is closed)
 // =========================================================
 
 function initUpdatesTabDimming() {
@@ -282,13 +271,13 @@ function initUpdatesTabDimming() {
     return;
   }
 
-  var mobileQuery = window.matchMedia("(max-width: 700px)");
+  var drawerQuery = window.matchMedia(UPDATES_DRAWER_QUERY);
   var ticking = false;
 
   function checkOverlap() {
     ticking = false;
 
-    if (!mobileQuery.matches || drawer.classList.contains("updates-open")) {
+    if (!drawerQuery.matches || drawer.classList.contains("updates-open")) {
       toggle.classList.remove("tab-dim");
       return;
     }
@@ -327,7 +316,7 @@ function initUpdatesTabDimming() {
 
 
 // =========================================================
-// Dynamic Publications
+// Dynamic publications
 // =========================================================
 
 function loadPublications() {
@@ -400,7 +389,7 @@ function loadPublications() {
     .catch(function (error) {
       console.error("Publication loading error:", error);
       var isFileProtocol = window.location.protocol === "file:";
-      var msg = isFileProtocol 
+      var msg = isFileProtocol
         ? "Publications cannot be fetched via file:// protocol. Use a local HTTP server."
         : "Unable to load publications at this time.";
 
@@ -410,7 +399,7 @@ function loadPublications() {
 
 
 // =========================================================
-// Gallery Features
+// Gallery features
 // =========================================================
 
 function initGalleryYearGuess() {
@@ -590,34 +579,28 @@ function initImageProtection() {
     );
   }
 
-  // --- CSS (mobile long-press menu on iOS, text/image selection, dragging)
-  // Injected here so no stylesheet edit is needed.
   var style = document.createElement("style");
   style.textContent =
     selector + " {" +
-    "  -webkit-touch-callout: none;" +   // iOS long-press "Save Image" menu
+    "  -webkit-touch-callout: none;" +
     "  -webkit-user-select: none;" +
     "  user-select: none;" +
     "  -webkit-user-drag: none;" +
     "}";
   document.head.appendChild(style);
 
-  // --- Desktop: right-click / ctrl-click / trackpad menu
-  // --- Android: long-press also fires "contextmenu"
   document.addEventListener("contextmenu", function (event) {
     if (isProtected(event.target)) {
       event.preventDefault();
     }
   });
 
-  // --- Desktop: drag image to desktop or another tab
   document.addEventListener("dragstart", function (event) {
     if (isProtected(event.target)) {
       event.preventDefault();
     }
   });
 
-  // --- Mark images as non-draggable (covers older browsers)
   function lockImages() {
     document.querySelectorAll(selector).forEach(function (img) {
       img.setAttribute("draggable", "false");
@@ -626,14 +609,10 @@ function initImageProtection() {
 
   lockImages();
 
-  // --- Mobile: suppress the long-press selection/callout on touch devices
-  // (passive listeners so scrolling is not affected)
   document.addEventListener(
     "touchstart",
     function (event) {
       if (isProtected(event.target) && event.touches.length > 1) {
-        // Multi-finger gestures on the image are not needed; the lightbox
-        // is opened with a normal tap, so this does not affect it.
         event.preventDefault();
       }
     },
@@ -648,24 +627,24 @@ function initImageProtection() {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // Inject Header
+  // Header
   var headerSlot = document.getElementById("site-header");
   if (headerSlot) {
     headerSlot.innerHTML = renderHeader();
   }
 
-  // Inject Footer
+  // Footer
   var footerSlot = document.getElementById("site-footer");
   if (footerSlot) {
     footerSlot.innerHTML = FOOTER_HTML;
   }
 
-  // Inject Theme Tab
+  // Theme tab
   if (!document.getElementById("themeToggle")) {
     document.body.insertAdjacentHTML("beforeend", renderThemeTab());
   }
 
-  // Shared Features
+  // Shared features
   initToggle();
   initThemeToggle();
   initInfoPanels();
@@ -673,7 +652,7 @@ document.addEventListener("DOMContentLoaded", function () {
   initUpdatesTabDimming();
   loadPublications();
 
-  // Gallery Features
+  // Gallery features
   shuffleGallery();
   initGalleryYearGuess();
   initLightbox();
