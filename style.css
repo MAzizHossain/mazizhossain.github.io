@@ -72,9 +72,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 h1,
@@ -128,9 +126,7 @@ svg {
   left: -999px;
   top: 0;
   z-index: 100;
-
   padding: 0.6rem 1rem;
-
   background: var(--ink);
   color: var(--paper);
 }
@@ -166,14 +162,10 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-
   width: 100%;
-
   display: flex;
   flex-direction: column;
-
   padding: 1.1rem 1.5rem;
-
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
@@ -186,11 +178,9 @@ button:focus-visible {
 
 .wordmark {
   color: var(--ink);
-
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
-
   line-height: 1.3;
   text-decoration: none;
 }
@@ -208,34 +198,21 @@ button:focus-visible {
   position: fixed;
   top: 50%;
   right: 0;
-
   transform: translateY(-50%);
-
   z-index: 60;
-
   padding: 0.85rem 0.5rem;
-
   background: var(--paper);
   color: var(--ink-soft);
-
   border: 1px solid var(--line);
   border-right: none;
-  border-radius:
-    var(--radius)
-    0
-    0
-    var(--radius);
-
+  border-radius: var(--radius) 0 0 var(--radius);
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-
   cursor: pointer;
-
   writing-mode: vertical-rl;
   text-orientation: mixed;
-
   transition:
     padding-right 150ms ease,
     color 150ms ease,
@@ -245,43 +222,29 @@ button:focus-visible {
 
 .theme-tab:hover {
   padding-right: 0.75rem;
-
   color: var(--ink);
   background: var(--surface);
-
   border-color: var(--ink-soft);
 }
 
 
 /* =========================================================
-   SIDE UPDATES
+   SIDE UPDATES (home page: News / Current progress)
    ========================================================= */
 
 .side-updates {
   position: fixed;
   left: 0;
   top: 50%;
-
   transform: translateY(-50%);
-
   z-index: 60;
-
   width: 15rem;
   max-width: 42vw;
-
   background: var(--paper);
-
   border: 1px solid var(--line);
   border-left: none;
-
-  border-radius:
-    0
-    var(--radius)
-    var(--radius)
-    0;
-
+  border-radius: 0 var(--radius) var(--radius) 0;
   box-shadow: 3px 0 16px rgba(0, 0, 0, 0.08);
-
   overflow: hidden;
 }
 
@@ -295,22 +258,15 @@ button:focus-visible {
 
 .side-updates .info-toggle {
   display: block;
-
   width: 100%;
-
   padding: 1.1rem 1.35rem;
-
   background: none;
   border: none;
-
   color: var(--ink);
-
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
-
   text-align: left;
-
   cursor: pointer;
 }
 
@@ -328,13 +284,14 @@ button:focus-visible {
   padding: 0 1.35rem 1.25rem;
 }
 
+.side-updates .news-entry + .news-entry {
+  margin-top: 1rem;
+}
+
 .side-updates .news-date {
   display: block;
-
   margin-bottom: 0.4rem;
-
   color: var(--ink-soft);
-
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
@@ -342,24 +299,21 @@ button:focus-visible {
 .side-updates .news-text,
 .side-updates .status-text {
   margin: 0;
-
   color: var(--ink-soft);
-
   font-size: 0.92rem;
   line-height: 1.55;
 }
 
 
-/* =========================================================
-   MOBILE SIDE UPDATES
-   ========================================================= */
+/* The panel is 15rem wide and fixed to the left edge, while the page
+   content is centered at 760px. Below ~1240px the two would overlap,
+   so the panel becomes a slide-out drawer instead. */
 
-@media (max-width: 700px) {
+@media (max-width: 1240px) {
   .side-updates {
     width: 11.5rem;
     max-width: none;
     overflow: visible;
-
     transform: translate(-100%, -50%);
     transition: transform 220ms ease;
   }
@@ -372,25 +326,20 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-
     position: absolute;
     top: 50%;
     right: -1.9rem;
     transform: translateY(-50%);
-
     width: 1.9rem;
     height: 3.25rem;
     padding: 0;
-
     background: var(--paper);
     border: 1px solid var(--line);
     border-left: none;
     border-radius: 0 var(--radius) var(--radius) 0;
-
     color: var(--ink-soft);
     font-size: 1rem;
     cursor: pointer;
-
     opacity: 1;
     transition: opacity 200ms ease;
   }
@@ -427,52 +376,36 @@ button:focus-visible {
 
 .nav-toggle {
   display: flex;
-
   width: 2.1rem;
   height: 2.1rem;
-
   padding: 0;
-
   border: none;
   background: none;
-
   cursor: pointer;
-
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   gap: 4px;
 }
 
 .nav-toggle span {
   display: block;
-
   width: 22px;
   height: 2px;
-
   background: var(--ink);
-
   border-radius: 1px;
 }
 
 .nav-links {
   display: none;
-
   position: absolute;
-
   top: 100%;
   left: 0;
   right: 0;
-
   flex-direction: column;
-
   gap: 0.1rem;
-
   padding: 0.5rem 1.5rem 1.25rem;
-
   background: var(--paper);
-
   border-bottom: 1px solid var(--line);
 }
 
@@ -482,19 +415,12 @@ button:focus-visible {
 
 .nav-links a {
   padding: 0.6rem 0;
-
   color: var(--ink-soft);
-
   font-size: 0.95rem;
   font-weight: 500;
-
   text-decoration: none;
-
   border-bottom: 1px solid transparent;
-
-  transition:
-    border-color var(--speed) ease,
-    color var(--speed) ease;
+  transition: border-color var(--speed) ease, color var(--speed) ease;
 }
 
 .nav-links a:hover {
@@ -503,9 +429,7 @@ button:focus-visible {
 
 .nav-links a.active {
   color: var(--ink);
-
   font-weight: 600;
-
   border-bottom-color: var(--teal);
 }
 
@@ -523,7 +447,6 @@ button:focus-visible {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-
     padding: 1.25rem 3.25rem;
   }
 
@@ -533,17 +456,11 @@ button:focus-visible {
 
   .nav-links {
     position: static;
-
     display: flex;
-
     flex-direction: row;
-
     gap: 2rem;
-
     padding: 0;
-
     background: none;
-
     border-bottom: none;
   }
 
@@ -560,47 +477,38 @@ button:focus-visible {
 .content {
   width: 100%;
   max-width: var(--maxw);
-
   margin: 0 auto;
-
   padding: 3.5rem 1.5rem 4rem;
 }
 
 .page-title {
   margin-bottom: 0.75rem;
-
   font-size: 2.25rem;
   font-weight: 600;
 }
 
 .page-intro {
   max-width: 58ch;
-
   margin-bottom: 2.75rem;
-
   color: var(--ink-soft);
 }
 
 .accent-rust .page-title {
   display: inline-block;
-
   padding-bottom: 0.5rem;
-
   border-bottom: 2px solid var(--rust);
 }
 
 
 /* =========================================================
-   HERO
+   HOME: HERO
    ========================================================= */
 
 .hero {
   display: flex;
   flex-direction: column-reverse;
-
   gap: 1.5rem;
-
-  margin-bottom: 0.5rem;
+  margin-bottom: 0;
 }
 
 .hero-text {
@@ -608,112 +516,94 @@ button:focus-visible {
   min-width: 0;
 }
 
-
-/* =========================================================
-   PROFILE PHOTO
-   ========================================================= */
-
 .hero-photo {
   flex-shrink: 0;
-
-  width: 308px;
-
+  width: 250px;
   margin-left: auto;
   margin-right: auto;
 }
 
 .hero-photo img {
   display: block;
-
-  width: 308px;
-  height: 308px;
-
+  width: 250px;
+  height: 250px;
   aspect-ratio: 1 / 1;
-
   object-fit: cover;
-
-  border: 1px solid var(--line);
-
   border-radius: 50%;
-
   background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--line);
 }
-
-
-/* =========================================================
-   PROFILE LINKS — 2 × 2
-   ========================================================= */
-
-.hero-links {
-  display: grid;
-
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  gap: 0.5rem 0.75rem;
-
-  width: 308px;
-
-  margin: 1rem auto 1.5rem;
-
-  text-align: center;
-
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.hero-links a {
-  min-width: 0;
-
-  padding-bottom: 1px;
-
-  color: var(--teal-dark);
-
-  text-decoration: none;
-
-  border-bottom: 1px solid transparent;
-}
-
-.hero-links a:hover {
-  color: var(--rust);
-
-  border-bottom-color: currentColor;
-}
-
-
-/* =========================================================
-   HERO TEXT
-   ========================================================= */
 
 .hero-name {
-  margin-bottom: 0.6rem;
-
+  margin-bottom: 0.35rem;
   font-size: 2.1rem;
   font-weight: 600;
-
   letter-spacing: -0.01em;
+  line-height: 1.15;
+}
 
-  opacity: 0;
-
-  animation: rise 600ms ease forwards;
+.hero-role {
+  margin-bottom: 1.25rem;
+  color: var(--teal-dark);
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .hero-tagline {
   max-width: 46ch;
-
-  margin-bottom: 2rem;
-
-  color: var(--ink-soft);
-
+  margin-bottom: 1rem;
+  color: var(--ink);
   font-family: var(--font-display);
-
   font-size: 1.1rem;
   font-style: italic;
   font-weight: 500;
-
-  opacity: 0;
-
-  animation: rise 600ms ease 120ms forwards;
 }
+
+.hero-bio {
+  max-width: 56ch;
+  margin-bottom: 0;
+  color: var(--ink-soft);
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.hero-links a {
+  padding: 0.3rem 0.85rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color var(--speed) ease, color var(--speed) ease;
+}
+
+.hero-links a:hover {
+  color: var(--teal-dark);
+  border-color: var(--teal);
+}
+
+/* One page-load sequence: the hero text rises in, line by line */
+
+.hero-name,
+.hero-role,
+.hero-tagline,
+.hero-bio,
+.hero-links {
+  opacity: 0;
+  animation: rise 600ms ease forwards;
+}
+
+.hero-role    { animation-delay: 80ms; }
+.hero-tagline { animation-delay: 160ms; }
+.hero-bio     { animation-delay: 240ms; }
+.hero-links   { animation-delay: 320ms; }
 
 @keyframes rise {
   from {
@@ -727,64 +617,118 @@ button:focus-visible {
   }
 }
 
-
-/* =========================================================
-   DESKTOP HERO
-   ========================================================= */
-
 @media (min-width: 701px) {
   .hero {
     flex-direction: row;
     align-items: flex-start;
-
-    gap: 2.75rem;
+    gap: 3rem;
   }
 
   .hero-photo {
-    width: 308px;
-
+    width: 250px;
     margin-left: 0;
     margin-right: 0;
   }
 
-  .hero-photo img {
-    width: 308px;
-    height: 308px;
-  }
-
-  .hero-links {
-    width: 308px;
-  }
-
   .hero-name {
-    font-size: 3rem;
+    font-size: 2.75rem;
   }
 
   .hero-tagline {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 }
 
 
 /* =========================================================
-   STATUS
+   HOME: FEATURED LAB CARD
+   ========================================================= */
+
+.lab-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 3rem 0;
+  padding: 1.5rem 1.6rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color var(--speed) ease, background-color 200ms ease;
+}
+
+.lab-card:hover {
+  color: var(--ink);
+  border-color: var(--teal);
+}
+
+.lab-body {
+  min-width: 0;
+}
+
+.lab-body > span {
+  display: block;
+}
+
+.lab-title {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lab-desc {
+  max-width: 52ch;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.lab-body > .lab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.lab-chip {
+  padding: 0.1rem 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.lab-arrow {
+  flex-shrink: 0;
+  color: var(--rust);
+  font-size: 1.5rem;
+  transition: transform var(--speed) ease;
+}
+
+.lab-card:hover .lab-arrow {
+  transform: translateX(4px);
+}
+
+
+/* =========================================================
+   STATUS (kept for any page that uses it)
    ========================================================= */
 
 .status {
   max-width: 52ch;
-
   margin: 0 0 3rem;
-
   padding: 0.1rem 0 0.1rem 1rem;
-
   border-left: 2px solid var(--teal);
 }
 
 .status h2 {
   margin-bottom: 0.25rem;
-
   color: var(--ink);
-
   font-size: 0.95rem;
   font-style: italic;
   font-weight: 600;
@@ -792,20 +736,23 @@ button:focus-visible {
 
 .status p {
   margin: 0;
-
   color: var(--ink-soft);
 }
 
 .section-label {
   margin-bottom: 0.25rem;
-
   font-size: 1.1rem;
   font-weight: 600;
 }
 
+.explore .section-label {
+  margin-bottom: 0.9rem;
+  font-size: 1.35rem;
+}
+
 
 /* =========================================================
-   ROW LIST
+   ROW LIST (home Explore list, publications, etc.)
    ========================================================= */
 
 .row-list {
@@ -814,25 +761,18 @@ button:focus-visible {
 
 .row {
   position: relative;
-
   display: flex;
   flex-direction: column;
-
   gap: 0.3rem;
-
   padding: 1.5rem 0;
-
   border-bottom: 1px solid var(--line);
 }
 
 .row-head {
   display: flex;
-
   align-items: baseline;
   justify-content: space-between;
-
   gap: 1rem;
-
   flex-wrap: wrap;
 }
 
@@ -844,15 +784,12 @@ button:focus-visible {
 
 .row-title a {
   color: var(--ink);
-
   text-decoration: none;
 }
 
 .row-title a::after {
   content: "";
-
   position: absolute;
-
   inset: 0;
 }
 
@@ -862,28 +799,21 @@ button:focus-visible {
 
 .row-meta {
   color: var(--ink-soft);
-
   font-size: 0.9rem;
-
   white-space: nowrap;
 }
 
 .row-desc {
   max-width: 60ch;
-
   margin: 0;
-
   color: var(--ink-soft);
 }
 
 .row-links {
   position: relative;
   z-index: 1;
-
   display: flex;
-
   gap: 0.5rem;
-
   font-size: 0.9rem;
 }
 
@@ -891,13 +821,24 @@ button:focus-visible {
   color: var(--teal-dark);
 }
 
+/* Home page only: show the whole row is a link */
+
+.explore .row-title a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--speed) ease, color var(--speed) ease;
+}
+
+.explore .row:hover .row-title a {
+  color: var(--teal-dark);
+  text-decoration-color: var(--rust);
+}
+
 .year-heading {
   margin: 2.25rem 0 0;
-
   color: var(--ink-soft);
-
   font-family: var(--font-mono);
-
   font-size: 0.85rem;
   font-weight: 500;
 }
@@ -913,40 +854,27 @@ button:focus-visible {
 
 .book-list {
   list-style: none;
-
   margin: 0;
   padding: 0;
-
   border-top: 1px solid var(--line);
-
   counter-reset: book;
 }
 
 .book-list li {
   display: flex;
-
   align-items: baseline;
-
   gap: 0.85rem;
-
   padding: 0.85rem 0;
-
   border-bottom: 1px solid var(--line);
-
   font-weight: 500;
-
   counter-increment: book;
 }
 
 .book-list li::before {
   content: counter(book, decimal-leading-zero) ".";
-
   flex-shrink: 0;
-
   color: var(--ink-soft);
-
   font-family: var(--font-mono);
-
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -958,13 +886,9 @@ button:focus-visible {
 
 .game-row {
   display: flex;
-
   align-items: flex-start;
-
   gap: 1rem;
-
   padding: 1.25rem 0;
-
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -975,21 +899,14 @@ button:focus-visible {
 
 .tag {
   display: inline-block;
-
   padding: 0.15rem 0.45rem;
-
   color: var(--ink-soft);
-
   background: var(--surface);
-
   border: 1px solid var(--line);
   border-radius: var(--radius);
-
   font-family: var(--font-mono);
-
   font-size: 0.7rem;
   font-weight: 500;
-
   white-space: nowrap;
 }
 
@@ -999,23 +916,16 @@ button:focus-visible {
 
 .game-note {
   margin: 0.2rem 0 0;
-
   color: var(--ink-soft);
 }
 
 .log {
   margin-top: 0.5rem;
-
   padding-left: 1rem;
-
   color: var(--ink-soft);
-
   border-left: 2px solid var(--rust);
-
   font-family: var(--font-mono);
-
   font-size: 0.85rem;
-
   line-height: 1.9;
 }
 
@@ -1024,29 +934,12 @@ button:focus-visible {
    GALLERY
    ========================================================= */
 
-/*
-   3 × 3 gallery.
-
-   Desktop/tablet:
-   - 3 columns
-   - 3 items per row
-   - 9 items = exactly 3 rows
-
-   The gallery is limited to 900px so the cards don't
-   become excessively wide on large screens.
-*/
-
 .gallery-grid {
   display: grid;
-
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
   gap: 1.5rem;
-
   width: 100%;
-
   max-width: 900px;
-
   margin: 0 auto;
 }
 
@@ -1056,23 +949,14 @@ button:focus-visible {
 
 .gallery-item img {
   display: block;
-
   width: 100%;
-
   aspect-ratio: 4 / 3;
-
   height: auto;
-
   object-fit: cover;
-
   background: var(--surface);
-
   border: 1px solid var(--line);
-
   border-radius: var(--radius);
-
   cursor: pointer;
-
   transition: opacity 150ms ease;
 }
 
@@ -1080,62 +964,43 @@ button:focus-visible {
   opacity: 0.88;
 }
 
-
-/* =========================================================
-   GALLERY CAPTION
-   ========================================================= */
-
 .gallery-caption {
   padding-top: 0.75rem;
 }
 
 .gallery-caption h2 {
   margin-bottom: 0.35rem;
-
   color: var(--ink);
-
   font-family: var(--font-display);
-
   font-size: 1.1rem;
   font-weight: 600;
 }
 
 .gallery-caption p {
   margin: 0;
-
   color: var(--ink-soft);
-
   font-size: 0.9rem;
 }
 
 .gallery-year-row {
   display: flex;
-
   align-items: center;
-
   gap: 0.75rem;
-
   margin-top: 0.65rem;
 }
 
 .gallery-year,
 .guess-year {
   color: var(--ink-soft);
-
   font-family: var(--font-mono);
-
   font-size: 0.75rem;
 }
 
 .guess-year {
   padding: 0;
-
   color: var(--ink);
-
   background: transparent;
-
   border: none;
-
   cursor: pointer;
 }
 
@@ -1151,57 +1016,37 @@ button:focus-visible {
 .gallery-page {
   width: 100%;
   max-width: 1100px;
-
   margin: 0 auto;
-
   padding: 3.5rem 1.5rem 5rem;
 }
 
 .gallery-intro {
   max-width: 48rem;
-
   margin: 0 auto 2.5rem;
 }
 
 .gallery-intro h1 {
   margin-bottom: 0.75rem;
-
   color: var(--ink);
-
   font-family: var(--font-display);
-
   font-size: 2.25rem;
   font-weight: 600;
-
   line-height: 1.15;
 }
 
 .gallery-intro p {
   margin: 0;
-
   color: var(--ink-soft);
-
   font-size: 1.05rem;
-
   line-height: 1.65;
 }
 
-
-/* =========================================================
-   3 × 3 GALLERY PAGE
-   ========================================================= */
-
 .gallery-page .gallery-grid {
   display: grid;
-
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
   gap: 2.25rem 1.5rem;
-
   width: 100%;
-
   max-width: 900px;
-
   margin: 0 auto;
 }
 
@@ -1211,23 +1056,14 @@ button:focus-visible {
 
 .gallery-page .gallery-item img {
   display: block;
-
   width: 100%;
-
   height: auto;
-
   aspect-ratio: 4 / 3;
-
   object-fit: cover;
-
   background: var(--surface);
-
   border: 1px solid var(--line);
-
   border-radius: var(--radius);
-
   cursor: pointer;
-
   transition: opacity 150ms ease;
 }
 
@@ -1241,58 +1077,40 @@ button:focus-visible {
 
 .gallery-page .gallery-caption h2 {
   margin: 0 0 0.4rem;
-
   color: var(--ink);
-
   font-family: var(--font-display);
-
   font-size: 1.15rem;
   font-weight: 600;
-
   line-height: 1.3;
 }
 
 .gallery-page .gallery-caption p {
   margin: 0;
-
   color: var(--ink-soft);
-
   font-size: 0.9rem;
-
   line-height: 1.5;
 }
 
 .gallery-page .gallery-year-row {
   display: flex;
-
   align-items: center;
-
   gap: 0.75rem;
-
   margin-top: 0.65rem;
 }
 
 .gallery-page .gallery-year {
   color: var(--ink-soft);
-
   font-family: var(--font-mono);
-
   font-size: 0.75rem;
 }
 
 .gallery-page .guess-year {
   padding: 0;
-
   color: var(--ink);
-
   background: transparent;
-
   border: none;
-
   font-family: var(--font-mono);
-
   font-size: 0.75rem;
-
   cursor: pointer;
 }
 
@@ -1302,7 +1120,6 @@ button:focus-visible {
 
 .gallery-page .guess-year:focus-visible {
   outline: 2px solid var(--teal);
-
   outline-offset: 3px;
 }
 
@@ -1314,20 +1131,13 @@ button:focus-visible {
 #lightbox {
   position: fixed;
   inset: 0;
-
   z-index: 200;
-
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   padding: 2rem;
-
   background: rgba(0, 0, 0, 0.86);
-
   opacity: 0;
-
   transition: opacity 160ms ease;
 }
 
@@ -1345,45 +1155,30 @@ body.lightbox-open {
 
 #lightbox-image {
   display: block;
-
   width: auto;
   height: auto;
-
   max-width: 90vw;
   max-height: 86vh;
-
   object-fit: contain;
-
   border-radius: var(--radius);
 }
 
 .lightbox-close {
   position: absolute;
-
   top: 1.25rem;
   right: 1.25rem;
-
   width: 2.75rem;
   height: 2.75rem;
-
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   padding: 0;
-
   border: 1px solid rgba(255, 255, 255, 0.35);
-
   border-radius: 50%;
-
   background: rgba(0, 0, 0, 0.25);
-
   color: #fff;
-
   font-size: 1.5rem;
   line-height: 1;
-
   cursor: pointer;
 }
 
@@ -1398,37 +1193,28 @@ body.lightbox-open {
 
 .contact-list {
   list-style: none;
-
   margin: 0;
   padding: 0;
-
   border-top: 1px solid var(--line);
 }
 
 .contact-list li {
   display: flex;
-
   justify-content: space-between;
   align-items: center;
-
   gap: 1rem;
-
   flex-wrap: wrap;
-
   padding: 1.1rem 0;
-
   border-bottom: 1px solid var(--line);
 }
 
 .contact-list .label {
   color: var(--ink-soft);
-
   font-size: 0.95rem;
 }
 
 .contact-list a {
   font-weight: 500;
-
   text-decoration: none;
 }
 
@@ -1443,13 +1229,9 @@ body.lightbox-open {
 
 .site-footer {
   max-width: var(--maxw);
-
   margin: 0 auto;
-
   padding: 1.5rem 1.5rem 3rem;
-
   color: var(--ink-soft);
-
   font-size: 0.85rem;
 }
 
@@ -1460,51 +1242,17 @@ body.lightbox-open {
 
 @media (max-width: 700px) {
 
-  /* -------------------------------------------------------
-     CONTENT
-     ------------------------------------------------------- */
-
   .content {
     padding: 3rem 1.25rem 4rem;
   }
 
-
-  /* -------------------------------------------------------
-     HERO
-     ------------------------------------------------------- */
+  /* Hero */
 
   .hero {
     flex-direction: column;
-
     align-items: center;
-
     gap: 1.5rem;
-
     text-align: center;
-  }
-
-  .hero-photo {
-    width: 250px;
-
-    margin: 0 auto;
-  }
-
-  .hero-photo img {
-    width: 250px;
-    height: 250px;
-  }
-
-  .hero-links {
-    width: 250px;
-
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 0.5rem 0.6rem;
-
-    margin-left: auto;
-    margin-right: auto;
-
-    font-size: 0.82rem;
   }
 
   .hero-text {
@@ -1516,13 +1264,32 @@ body.lightbox-open {
   }
 
   .hero-tagline {
+    margin-left: auto;
+    margin-right: auto;
     font-size: 1.05rem;
   }
 
+  .hero-bio {
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-  /* -------------------------------------------------------
-     GALLERY
-     ------------------------------------------------------- */
+  .hero-links {
+    justify-content: center;
+  }
+
+  /* Lab card */
+
+  .lab-card {
+    margin: 2.25rem 0;
+    padding: 1.25rem;
+  }
+
+  .lab-arrow {
+    display: none;
+  }
+
+  /* Gallery */
 
   .gallery-page {
     padding: 3rem 1.25rem 4rem;
@@ -1540,35 +1307,23 @@ body.lightbox-open {
     font-size: 1rem;
   }
 
-  /*
-     Mobile switches from 3 × 3 to 1 column so
-     images and captions remain readable.
-  */
+  /* 3 x 3 becomes a single column so images and captions stay readable */
 
   .gallery-page .gallery-grid {
     grid-template-columns: 1fr;
-
     gap: 2rem;
-
     max-width: 430px;
   }
 
   .gallery-page .gallery-item img {
     width: 100%;
-
     height: auto;
-
     aspect-ratio: 4 / 3;
-
     max-height: 24rem;
-
     object-fit: cover;
   }
 
-
-  /* -------------------------------------------------------
-     LIGHTBOX
-     ------------------------------------------------------- */
+  /* Lightbox */
 
   #lightbox {
     padding: 1rem;
@@ -1579,25 +1334,17 @@ body.lightbox-open {
     max-height: 82vh;
   }
 
-
-  /* -------------------------------------------------------
-     THEME TAB
-     ------------------------------------------------------- */
+  /* Theme tab */
 
   .theme-tab {
     top: auto;
     right: 0.75rem;
     bottom: 1rem;
-
     transform: none;
-
     padding: 0.6rem 0.5rem;
   }
 
-
-  /* -------------------------------------------------------
-     FOOTER
-     ------------------------------------------------------- */
+  /* Footer */
 
   .site-footer {
     padding-left: 1.25rem;
@@ -1622,26 +1369,23 @@ body.lightbox-open {
     padding-right: 1rem;
   }
 
-
-  /* Smaller circular profile */
-
   .hero-photo {
-    width: 220px;
+    width: 210px;
   }
 
   .hero-photo img {
-    width: 220px;
-    height: 220px;
+    width: 210px;
+    height: 210px;
   }
 
-  .hero-links {
-    width: 220px;
-
-    font-size: 0.75rem;
+  .hero-name {
+    font-size: 1.9rem;
   }
 
-
-  /* Smaller gallery */
+  .hero-links a {
+    font-size: 0.82rem;
+    padding: 0.25rem 0.7rem;
+  }
 
   .gallery-page {
     padding-left: 1rem;
@@ -1654,10 +1398,5 @@ body.lightbox-open {
 
   .gallery-page .gallery-item img {
     max-height: 20rem;
-  }
-
-
-  .hero-name {
-    font-size: 1.9rem;
   }
 }
