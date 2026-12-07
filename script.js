@@ -9,15 +9,10 @@ var NAV_ITEMS = [
   { href: "teaching.html", label: "Teaching" },
   { href: "gallery.html", label: "Gallery" },
   { href: "contact.html", label: "Contact" },
-  { href: "https://mazizhossain.github.io/AzizLab/", label: "Lab" }
+  { href: "https://azizlab.pages.dev/", label: "Lab" }
 ];
 
 var SITE_NAME = "Mohammed Aziz Hossain";
-
-var FOOTER_HTML =
-  "<p>&copy; 2026 Aziz Hossain. Built with GitHub Pages.</p>";
-
-var THEME_KEY = "site-theme";
 
 // Width below which the News / Current progress panel becomes a drawer.
 // Keep this in sync with the max-width breakpoint in style.css.
@@ -28,40 +23,8 @@ var UPDATES_DRAWER_QUERY = "(max-width: 1240px)";
 // Theme
 // =========================================================
 
-function preferredTheme() {
-  var stored = null;
-
-  try {
-    stored = localStorage.getItem(THEME_KEY);
-  } catch (e) {}
-
-  if (stored === "dark" || stored === "light") {
-    return stored;
-  }
-
-  if (
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-  ) {
-    return "dark";
-  }
-
-  return "light";
-}
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-
-  var btn = document.getElementById("themeToggle");
-
-  if (btn) {
-    btn.textContent = theme === "dark" ? "Light" : "Dark";
-    btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
-  }
-}
-
-// Apply the theme immediately to prevent a flash on load
-applyTheme(preferredTheme());
+// The site uses a fixed dark appearance on every page.
+document.documentElement.setAttribute("data-theme", "dark");
 
 
 // =========================================================
@@ -82,7 +45,7 @@ function renderHeader() {
   var page = currentPage();
 
   var links = NAV_ITEMS.map(function (item) {
-    var activeClass = item.href === page ? 'class="active"' : "";
+    var activeClass = item.href === page ? 'class="active" aria-current="page"' : "";
     var sectionAttr = item.section ? 'data-section="' + item.section + '"' : "";
 
     return '<a href="' + item.href + '" ' + activeClass + " " + sectionAttr + ">" + item.label + "</a>";
@@ -102,19 +65,6 @@ function renderHeader() {
       ${links}
     </nav>
   `;
-}
-
-
-// =========================================================
-// Theme tab button renderer
-// =========================================================
-
-function renderThemeTab() {
-  return (
-    '<button class="theme-tab" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch color theme">' +
-    "Dark" +
-    "</button>"
-  );
 }
 
 
@@ -168,36 +118,6 @@ function initToggle() {
 
 
 // =========================================================
-// Theme toggle handler
-// =========================================================
-
-function initThemeToggle() {
-  var btn = document.getElementById("themeToggle");
-
-  if (!btn) {
-    return;
-  }
-
-  applyTheme(preferredTheme());
-
-  btn.addEventListener("click", function () {
-    var current =
-      document.documentElement.getAttribute("data-theme") === "dark"
-        ? "dark"
-        : "light";
-
-    var next = current === "dark" ? "light" : "dark";
-
-    applyTheme(next);
-
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch (e) {}
-  });
-}
-
-
-// =========================================================
 // Expandable News / Current progress panels
 // =========================================================
 
@@ -240,6 +160,39 @@ function initUpdatesDrawer() {
   }
 
   var arrow = toggle.querySelector("span");
+  var drawerQuery = window.matchMedia(UPDATES_DRAWER_QUERY);
+  var content = document.getElementById("site-updates-content");
+
+  function setOpen(isOpen) {
+    drawer.classList.toggle("updates-open", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    toggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close site updates" : "Open site updates"
+    );
+
+    var hidden = drawerQuery.matches && !isOpen;
+    if (content) {
+      content.inert = hidden;
+      content.setAttribute("aria-hidden", hidden ? "true" : "false");
+    }
+
+    if (arrow) {
+      arrow.textContent = isOpen ? "\u2190" : "\u2192";
+    }
+  }
+
+  setOpen(false);
+
+  function handleBreakpointChange() {
+    setOpen(false);
+  }
+
+  if (drawerQuery.addEventListener) {
+    drawerQuery.addEventListener("change", handleBreakpointChange);
+  } else if (drawerQuery.addListener) {
+    drawerQuery.addListener(handleBreakpointChange);
+  }
 
   toggle.addEventListener("click", function () {
     var isOpen = drawer.classList.toggle("updates-open");
@@ -251,8 +204,21 @@ function initUpdatesDrawer() {
       isOpen ? "Close site updates" : "Open site updates"
     );
 
+    if (content) {
+      var hidden = drawerQuery.matches && !isOpen;
+      content.inert = hidden;
+      content.setAttribute("aria-hidden", hidden ? "true" : "false");
+    }
+
     if (arrow) {
       arrow.textContent = isOpen ? "←" : "→";
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && drawer.classList.contains("updates-open")) {
+      setOpen(false);
+      toggle.focus();
     }
   });
 }
@@ -355,7 +321,7 @@ function loadPublications() {
           container.appendChild(yearHeading);
 
           rowList = document.createElement("div");
-          rowList.className = "row-list";
+          rowList.className = "row-list publication-list";
           container.appendChild(rowList);
         }
 
@@ -483,6 +449,10 @@ function initLightbox() {
   var galleryImages = document.querySelectorAll(".gallery-item img");
 
   galleryImages.forEach(function (image) {
+    image.setAttribute("role", "button");
+    image.setAttribute("aria-haspopup", "dialog");
+    image.setAttribute("aria-label", "Open image: " + image.alt);
+
     image.addEventListener("click", function () {
       openLightbox(image);
     });
@@ -609,15 +579,6 @@ function initImageProtection() {
 
   lockImages();
 
-  document.addEventListener(
-    "touchstart",
-    function (event) {
-      if (isProtected(event.target) && event.touches.length > 1) {
-        event.preventDefault();
-      }
-    },
-    { passive: false }
-  );
 }
 
 
@@ -633,20 +594,8 @@ document.addEventListener("DOMContentLoaded", function () {
     headerSlot.innerHTML = renderHeader();
   }
 
-  // Footer
-  var footerSlot = document.getElementById("site-footer");
-  if (footerSlot) {
-    footerSlot.innerHTML = FOOTER_HTML;
-  }
-
-  // Theme tab
-  if (!document.getElementById("themeToggle")) {
-    document.body.insertAdjacentHTML("beforeend", renderThemeTab());
-  }
-
   // Shared features
   initToggle();
-  initThemeToggle();
   initInfoPanels();
   initUpdatesDrawer();
   initUpdatesTabDimming();
