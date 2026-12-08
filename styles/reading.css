@@ -1,8 +1,6 @@
 /* Reading room: warm paper light against the shared night palette */
-body.reading-page { background-color: #11131a; background-image: radial-gradient(ellipse at 73% 20%,rgba(174,125,72,.17),transparent 33%),radial-gradient(ellipse at 12% 72%,rgba(98,80,67,.14),transparent 32%),linear-gradient(145deg,#10141d,#14151b 54%,#11151c); background-attachment: fixed; }
+body.reading-page { background-color: #11131a; background-image: linear-gradient(180deg,rgba(8,10,15,.78),rgba(8,10,15,.84)),url("../images/backgrounds/reading-library.jpg"); background-position: center,center; background-size: cover,cover; background-repeat: no-repeat,no-repeat; background-attachment: fixed; }
 .reading-room { position: relative; max-width: calc(var(--measure) + 248px); margin-inline: auto; }
-.reading-room::before { content: ""; position: absolute; z-index: -1; top: 0; right: 0; width: min(55vw,760px); height: 550px; background: radial-gradient(ellipse,rgba(172,124,75,.13),transparent 68%); pointer-events: none; }
-.reading-room::after { content: ""; position: absolute; z-index: -1; top: 260px; right: 0; width: min(250px,25vw); height: 590px; opacity: .14; background: repeating-linear-gradient(0deg,transparent 0 124px,rgba(208,165,113,.72) 125px 129px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(199,157,110,.65) 23px 25px); mask-image: linear-gradient(180deg,transparent,#000 15%,#000 79%,transparent); pointer-events: none; }
 .reading-heading { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .reading-heading .section-kicker { margin-bottom: 15px; }
 .reading-heading .page-title { margin-bottom: 18px; }
@@ -34,3 +32,4 @@ body.reading-page { background-color: #11131a; background-image: radial-gradient
   .shelf-heading h2 { font-size: 22px; }
   .reading-shelf .book-list li { column-gap: 8px; font-size: 15px; }
 }
+@media(max-width:760px) { body.reading-page { background-attachment: scroll; } }

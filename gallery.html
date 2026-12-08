@@ -29,8 +29,8 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
     rel="stylesheet"
   >
-
-  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="preload" as="image" href="images/gallery/gallery-wood.jpeg">
+<link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/shared.css">
   <link rel="stylesheet" href="styles/gallery.css">
 
@@ -52,10 +52,16 @@
        Header
        ===================================================== -->
 
-  <header
-    class="sidebar"
-    id="site-header"
-  ></header>
+  <header class="sidebar" id="site-header">
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="publications.html">Research</a>
+      <a href="teaching.html">Reading</a>
+      <a href="gaming.html">Gaming</a>
+      <a href="gallery.html" class="active" aria-current="page">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
 
 
   <!-- =====================================================
@@ -86,34 +92,27 @@
       class="gallery-grid"
       aria-label="Gallery of interesting things"
     >
-
-
-      <!-- Gallery Item 1 -->
-
       <article
         class="gallery-item"
-        data-year="2022"
+        data-year="2026"
       >
 
         <img
-          src="images/gallery/placeholder.jpg"
-          alt="PCR result showing successful amplification"
-          loading="lazy"
-          tabindex="0"
+          src="images/gallery/thumbs/knees.jpg" data-full="images/gallery/knees.jpg" width="480" height="360" decoding="async"
+          alt=" Sleeping tigress "
+          loading="eager"
         >
 
         <div class="gallery-caption">
 
           <h2>
-            First successful PCR confirming
-            <i>Acinetobacter baumannii</i>.
+        Proof that naps have consequences.
+
           </h2>
 
           <p>
-            Three months of painstaking lab work, followed by
-            a long wait for the primers. Then came this tiny
-            band, matching the positive control. I showed this picture to everyone and proudly
-            announced that “this is going into my submission.”
+            My niece tries her best to avoid me. Little does she know, her uncle is just as persistent. She fell asleep for five minutes,
+            and I could not let that opportunity slide. 😂💄
           </p>
 
           <div class="gallery-year-row">
@@ -126,11 +125,6 @@
               <span class="guess-year-text">
                 Guess the year
               </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
             </button>
 
             <span
@@ -143,550 +137,6 @@
         </div>
 
       </article>
-
-
-      <!-- Gallery Item 2 -->
-
-      <article
-        class="gallery-item"
-        data-year="2024"
-      >
-
-        <img
-          src="images/gallery/Bee.jpg"
-          alt="A bee sitting on a flower"
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-            Came for the flowers, stayed for the photo.
-          </h2>
-
-          <p>
-            I was taking photos of flowers when this bee suddenly
-            showed up. Naturally, I assumed it wanted a photo too.
-            Took a few shots, and then it flew away. I suppose
-            that was its entire modelling career.
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- Gallery Item 3 -->
-
-      <article
-        class="gallery-item"
-        data-year="2024"
-      >
-
-        <img
-          src="images/gallery/aurora.jpg"
-          alt="Aurora borealis over Umeå"
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-            The aurora was better in person.
-          </h2>
-
-          <p>
-            I met this guy from Peru while he was visiting Umeå
-            , and somehow we ended up looking for
-            aurora together. Neither of us had seen one up close
-            before. While the aurora was great, the photo,
-            unfortunately, had to work with my camera.
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- Gallery Item 4 -->
-
-      <article
-        class="gallery-item"
-        data-year="2002"
-      >
-
-        <img
-          src="images/gallery/metaphotography.jpg"
-          alt="Me taking a photo while someone takes a photo of me taking a photo"
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-            The photographer became the subject.
-          </h2>
-
-          <p>
-            Someone (probably my father) took this photo of me and my mom while I was trying to take
-            a photo of her. Is this considered metaphotography or am I just overthinking a photo?
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- Gallery Item 5 -->
-
-      <article
-        class="gallery-item"
-        data-year="2018"
-      >
-
-        <img
-          src="images/gallery/tour.jpg"
-          alt="Sitting and contemplating my existence while someone photographs me having an existential crisis."
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-            The view was breathtaking. Unfortunately, so was my sudden realization that none of this makes sense.
-          </h2>
-
-          <p>
-            Someone happened to photograph the exact moment I was questioning my entire existence. Honestly, fair use of a camera.
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- Gallery Item 6 -->
-
-      <article
-        class="gallery-item"
-        data-year="2021"
-      >
-
-        <img
-          src="images/gallery/unknown.jpg"
-          alt="A mysterious heart shaped like object under light microscope"
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-            The case of the mysterious little heart.
-          </h2>
-
-          <p>
-            A mysterious heart-shaped specimen has appeared under the microscope, and the case is far from elementary.
-            I have examined every evidence yet I have no idea what it is. I am beginning to suspect the microscope.
-            Care to help me crack the case before I accuse the instrument?
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- Gallery Item 7 -->
-
-      <article
-        class="gallery-item"
-        data-year="2023"
-      >
-
-        <img
-          src="images/gallery/tree.jpg"
-          alt="A reddish tree contrasting against white snow"
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-            The tree understood the assignment.
-          </h2>
-
-          <p>
-            This was the view from my kitchen in Umeå. The tree stayed there through summer, snow, darkness, and whatever else Scandinavian weather decided to throw at it.
-            Somehow, it always looked like the tree knew exactly what it was doing.
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- Gallery Item 8 -->
-
-      <article
-        class="gallery-item"
-        data-year="2025"
-      >
-
-        <img
-          src="images/gallery/graduation.jpg"
-          alt="The day of my graduation"
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-            The thesis was unfinished. The ceremony was not.
-          </h2>
-
-          <p>
-            Somehow, they let me graduate. Here I am taking a spurious scroll from Tora Holmberg, despite not having submitted my thesis at the time.
-            I learned a lot, made some great memories and friends. If I am being selfish, I really wanted to do a PhD there. But, every experiment needs an endpoint, and apparently this was mine.
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
- <!-- Gallery Item 9 -->
-
-      <article
-        class="gallery-item"
-        data-year="2024"
-      >
-
-        <img
-          src="images/gallery/awareness.jpg"
-          alt="The day a larvae looked back"
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-           The larva stopped. I stared. It stared back.
-          </h2>
-
-          <p>
-           I spent a lot of time observing zebrafish larvae under microscopes and watching them develop. At this stage, they are usually busy swimming around.
-          This one briefly stopped, giving me what felt like a very deliberate look. I know it was probably just existing. Still, I would like to believe it wanted to say hi.
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
- <!-- Gallery Item 10 -->
-
-      <article
-        class="gallery-item"
-        data-year="2022"
-      >
-
-        <img
-          src="images/gallery/boumoni.jpg"
-          alt="A culture plate of <i>Acinetobacter baumannii</i>"
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-          Before anyone asks, yes, I followed all the biosafety protocols. Mostly.
-          </h2>
-
-          <p>
-         I was proud of my streak plate, so naturally I wanted to take a photo to show off.
-         The reddish background made it look quite interesting, but all credit goes to <i>A. baumannii</i> metabolism. No need to worry about biosecurity because
-         I know my bacterial cultures are well cultured ^_^ .
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
-
- <!-- Gallery Item 11 -->
-
-      <article
-        class="gallery-item"
-        data-year="I do not know but maybe when I was little &#x1F602;"
-      >
-
-        <img
-          src="images/gallery/babyme.jpg"
-          alt="A picture of a boss baby"
-          loading="lazy"
-          tabindex="0"
-        >
-
-        <div class="gallery-caption">
-
-          <h2>
-          I would like to know what I knew.
-          </h2>
-
-          <p>
-            This is one of my childhood photos that my parents had printed and mounted on a wall. I asked them why I was smiling when they took this photo, but they could not tell me.
-            Since AI was not really a thing at the time, I highly doubt this image is a deepfake. Perhaps the memory is still somewhere, lying dormant.
-
-          </p>
-
-          <div class="gallery-year-row">
-
-            <button
-              class="guess-year"
-              type="button"
-              aria-expanded="false"
-            >
-              <span class="guess-year-text">
-                Guess the year
-              </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
-            </button>
-
-            <span
-              class="gallery-year"
-              aria-live="polite"
-            ></span>
-
-          </div>
-
-        </div>
-
-      </article>
-
-<!-- Gallery Item 12 -->
 
       <article
         class="gallery-item"
@@ -694,10 +144,9 @@
       >
 
         <img
-          src="images/gallery/jealous.jpg"
+          src="images/gallery/thumbs/jealous.jpg" data-full="images/gallery/jealous.jpg" width="480" height="360" decoding="async"
           alt="Embryonic development"
-          loading="lazy"
-          tabindex="0"
+          loading="eager"
         >
 
         <div class="gallery-caption">
@@ -726,11 +175,6 @@
               <span class="guess-year-text">
                 Guess the year
               </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
             </button>
 
             <span
@@ -744,8 +188,50 @@
 
       </article>
 
+      <article
+        class="gallery-item"
+        data-year="2002"
+      >
 
- <!-- Gallery Item 13 -->
+        <img
+          src="images/gallery/thumbs/metaphotography.jpg" data-full="images/gallery/metaphotography.jpg" width="480" height="360" decoding="async"
+          alt="Me taking a photo while someone takes a photo of me taking a photo"
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+            The photographer became the subject.
+          </h2>
+
+          <p>
+            Someone (probably my father) took this photo of me and my mom while I was trying to take
+            a photo of her. Is this considered metaphotography or am I just overthinking a photo?
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
 
       <article
         class="gallery-item"
@@ -753,10 +239,423 @@
       >
 
         <img
-          src="images/gallery/Directors_cut.jpg"
+          src="images/gallery/thumbs/placeholder.jpg" data-full="images/gallery/placeholder.jpg" width="480" height="360" decoding="async"
+          alt="PCR result showing successful amplification"
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+            First successful PCR confirming
+            <i>Acinetobacter baumannii</i>.
+          </h2>
+
+          <p>
+            Three months of painstaking lab work, followed by
+            a long wait for the primers. Then came this tiny
+            band, matching the positive control. I showed this picture to everyone and proudly
+            announced that “this is going into my submission.”
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article
+        class="gallery-item"
+        data-year="2022"
+      >
+
+        <img
+          src="images/gallery/thumbs/boumoni.jpg" data-full="images/gallery/boumoni.jpg" width="480" height="360" decoding="async"
+          alt="A culture plate of <i>Acinetobacter baumannii</i>"
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+          Before anyone asks, yes, I followed all the biosafety protocols. Mostly.
+          </h2>
+
+          <p>
+         I was proud of my streak plate, so naturally I wanted to take a photo to show off.
+         The reddish background made it look quite interesting, but all credit goes to <i>A. baumannii</i> metabolism. No need to worry about biosecurity because
+         I know my bacterial cultures are well cultured ^_^ .
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article
+        class="gallery-item"
+        data-year="2018"
+      >
+
+        <img
+          src="images/gallery/thumbs/tour.jpg" data-full="images/gallery/tour.jpg" width="480" height="360" decoding="async"
+          alt="Sitting and contemplating my existence while someone photographs me having an existential crisis."
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+            The view was breathtaking. Unfortunately, so was my sudden realization that none of this makes sense.
+          </h2>
+
+          <p>
+            Someone happened to photograph the exact moment I was questioning my entire existence. Honestly, fair use of a camera.
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article
+        class="gallery-item"
+        data-year="2023"
+      >
+
+        <img
+          src="images/gallery/thumbs/tree.jpg" data-full="images/gallery/tree.jpg" width="480" height="360" decoding="async"
+          alt="A reddish tree contrasting against white snow"
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+            The tree understood the assignment.
+          </h2>
+
+          <p>
+            This was the view from my kitchen in Umeå. The tree stayed there through summer, snow, darkness, and whatever else Scandinavian weather decided to throw at it.
+            Somehow, it always looked like the tree knew exactly what it was doing.
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article
+        class="gallery-item"
+        data-year="2024"
+      >
+
+        <img
+          src="images/gallery/thumbs/aurora.jpg" data-full="images/gallery/aurora.jpg" width="480" height="360" decoding="async"
+          alt="Aurora borealis over Umeå"
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+            The aurora was better in person.
+          </h2>
+
+          <p>
+            I met this guy from Peru while he was visiting Umeå
+            , and somehow we ended up looking for
+            aurora together. Neither of us had seen one up close
+            before. While the aurora was great, the photo,
+            unfortunately, had to work with my camera.
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article
+        class="gallery-item"
+        data-year="2024"
+      >
+
+        <img
+          src="images/gallery/thumbs/awareness.jpg" data-full="images/gallery/awareness.jpg" width="480" height="360" decoding="async"
+          alt="The day a larvae looked back"
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+           The larva stopped. I stared. It stared back.
+          </h2>
+
+          <p>
+           I spent a lot of time observing zebrafish larvae under microscopes and watching them develop. At this stage, they are usually busy swimming around.
+          This one briefly stopped, giving me what felt like a very deliberate look. I know it was probably just existing. Still, I would like to believe it wanted to say hi.
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article
+        class="gallery-item"
+        data-year="2025"
+      >
+
+        <img
+          src="images/gallery/thumbs/graduation.jpg" data-full="images/gallery/graduation.jpg" width="480" height="360" decoding="async"
+          alt="The day of my graduation"
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+            The thesis was unfinished. The ceremony was not.
+          </h2>
+
+          <p>
+            Somehow, they let me graduate. Here I am taking a spurious scroll from Tora Holmberg, despite not having submitted my thesis at the time.
+            I learned a lot, made some great memories and friends. If I am being selfish, I really wanted to do a PhD there. But, every experiment needs an endpoint, and apparently this was mine.
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article
+        class="gallery-item"
+        data-year="I do not know but maybe when I was little &#x1F602;"
+      >
+
+        <img
+          src="images/gallery/thumbs/babyme.jpg" data-full="images/gallery/babyme.jpg" width="480" height="360" decoding="async"
+          alt="A picture of a boss baby"
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+          I would like to know what I knew.
+          </h2>
+
+          <p>
+            This is one of my childhood photos that my parents had printed and mounted on a wall. I asked them why I was smiling when they took this photo, but they could not tell me.
+            Since AI was not really a thing at the time, I highly doubt this image is a deepfake. Perhaps the memory is still somewhere, lying dormant.
+
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article
+        class="gallery-item"
+        data-year="2024"
+      >
+
+        <img
+          src="images/gallery/thumbs/Bee.jpg" data-full="images/gallery/Bee.jpg" width="480" height="360" decoding="async"
+          alt="A bee sitting on a flower"
+          loading="eager"
+        >
+
+        <div class="gallery-caption">
+
+          <h2>
+            Came for the flowers, stayed for the photo.
+          </h2>
+
+          <p>
+            I was taking photos of flowers when this bee suddenly
+            showed up. Naturally, I assumed it wanted a photo too.
+            Took a few shots, and then it flew away. I suppose
+            that was its entire modelling career.
+          </p>
+
+          <div class="gallery-year-row">
+
+            <button
+              class="guess-year"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="guess-year-text">
+                Guess the year
+              </span>
+            </button>
+
+            <span
+              class="gallery-year"
+              aria-live="polite"
+            ></span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article
+        class="gallery-item"
+        data-year="2022"
+      >
+
+        <img
+          src="images/gallery/thumbs/Directors_cut.jpg" data-full="images/gallery/Directors_cut.jpg" width="480" height="360" decoding="async"
           alt="21 <i>Acinetobacter baumannii</i> strains "
-          loading="lazy"
-          tabindex="0"
+          loading="eager"
         >
 
         <div class="gallery-caption">
@@ -780,11 +679,6 @@
               <span class="guess-year-text">
                 Guess the year
               </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
             </button>
 
             <span
@@ -798,32 +692,27 @@
 
       </article>
 
-
-
- <!-- Gallery Item 14 -->
-
       <article
         class="gallery-item"
-        data-year="2026"
+        data-year="2021"
       >
 
         <img
-          src="images/gallery/knees.jpg"
-          alt=" Sleeping tigress "
-          loading="lazy"
-          tabindex="0"
+          src="images/gallery/thumbs/unknown.jpg" data-full="images/gallery/unknown.jpg" width="480" height="360" decoding="async"
+          alt="A mysterious heart shaped like object under light microscope"
+          loading="eager"
         >
 
         <div class="gallery-caption">
 
           <h2>
-        Proof that naps have consequences.
-
+            The case of the mysterious little heart.
           </h2>
 
           <p>
-            My niece tries her best to avoid me. Little does she know, her uncle is just as persistent. She fell asleep for five minutes,
-            and I could not let that opportunity slide. 😂💄
+            A mysterious heart-shaped specimen has appeared under the microscope, and the case is far from elementary.
+            I have examined every evidence yet I have no idea what it is. I am beginning to suspect the microscope.
+            Care to help me crack the case before I accuse the instrument?
           </p>
 
           <div class="gallery-year-row">
@@ -836,11 +725,6 @@
               <span class="guess-year-text">
                 Guess the year
               </span>
-
-              <span
-                class="guess-year-icon"
-                aria-hidden="true"
-              >→</span>
             </button>
 
             <span
@@ -853,24 +737,6 @@
         </div>
 
       </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     </section>
 
   </main>
@@ -885,18 +751,9 @@
     class="lightbox"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="lightbox-label"
+    aria-labelledby="lightbox-title"
     hidden
   >
-
-    <span
-      id="lightbox-label"
-      class="sr-only"
-    >
-      Expanded gallery image
-    </span>
-
-
     <button
       class="lightbox-close"
       type="button"
@@ -904,14 +761,28 @@
     >
       &times;
     </button>
-
-
-    <img
-      id="lightbox-image"
-      src=""
-      alt=""
-    >
-
+    <div class="lightbox-layout">
+      <div class="lightbox-image-pane">
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">←</button>
+        <img id="lightbox-image" src="" alt="">
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">→</button>
+      </div>
+      <section class="lightbox-details" aria-live="polite">
+        <h2 id="lightbox-title"></h2>
+        <button class="lightbox-details-toggle" type="button" aria-expanded="true" aria-controls="lightbox-story">
+          <span class="details-toggle-label">Hide story</span>
+        </button>
+        <div id="lightbox-story" class="lightbox-story" aria-hidden="false">
+          <div id="lightbox-description" class="lightbox-description"></div>
+        </div>
+        <div class="lightbox-year-row">
+          <button class="guess-year lightbox-guess-year" type="button" aria-expanded="false">
+            <span class="guess-year-text">Guess the year</span>
+          </button>
+          <span class="lightbox-year-reveal" aria-hidden="true"><span class="gallery-year" aria-live="polite"></span></span>
+        </div>
+      </section>
+    </div>
   </div>
 
 

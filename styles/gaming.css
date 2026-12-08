@@ -1,5 +1,5 @@
 /* Gaming den: a broad screen-lit feature followed by editorial shelf notes */
-body.gaming-page { background: linear-gradient(155deg,#0b1020 0%,#0b101a 53%,#11121d 100%); background-attachment: fixed; }
+body.gaming-page { background-color: #0b101a; background-image: linear-gradient(180deg,rgba(6,10,17,.80),rgba(6,10,17,.86)),url("../images/backgrounds/gaming-city.jpg"); background-position: center,center; background-size: cover,cover; background-repeat: no-repeat,no-repeat; background-attachment: fixed; }
 .gaming-page p { text-align: justify; }
 .game-den { position: relative; isolation: isolate; max-width: none; }
 .game-intro { position: relative; padding: 0 0 30px; overflow: hidden; text-align: center; }
@@ -15,15 +15,16 @@ body.gaming-page { background: linear-gradient(155deg,#0b1020 0%,#0b101a 53%,#11
 .game-scribble { display: block; margin: 11px 0 0 55%; color: var(--amber); font: italic 14px var(--cursive); transform: rotate(-4deg); }
 .feature-visual { position: relative; min-height: 310px; height: 100%; margin: 0; overflow: hidden; background: #202638; }
 .feature-visual img { display: block; width: 100%; height: 100%; min-height: 310px; object-fit: cover; }
-.game-collection { max-width: var(--measure); padding-top: 43px; }
+.game-collection { max-width: var(--measure); margin-inline: auto; padding-top: 43px; }
 .collection-heading { display: flex; justify-content: center; align-items: baseline; gap: 20px; padding-bottom: 13px; border-bottom: 1px solid var(--line); text-align: center; }
 .collection-heading h2 { margin: 0; font: 500 24px var(--body); }
 .game-entry { display: block; padding: 19px 2px; border-bottom: 1px solid var(--line); }
 .game-entry h3 { margin: 0 0 6px; font: 600 18px/1.4 var(--body); text-align: center; }
-.game-entry p,.game-side-notes p { max-width: 92ch; margin: 0; color: #bcc7d2; font-size: 16px; line-height: 1.75; }
+.game-entry p,.game-side-notes p { max-width: 92ch; margin: 0 auto; color: #bcc7d2; font-size: 16px; line-height: 1.75; }
 .short-entry { padding-block: 14px; }
 .game-side-notes { display: grid; max-width: var(--measure); grid-template-columns: .75fr 1.25fr; gap: 8%; margin-top: 53px; padding-top: 0; }
 .honorary { align-self: start; padding: 16px 0 18px; text-align: center; }
+.honorary .honorary-kicker { margin: 0 0 7px; color: #b8b7d4; font-size: 12px; letter-spacing: .06em; text-align: center; }
 .honorary h2,.competitive h2 { margin: 0 0 9px; font: 500 24px var(--body); }
 .honorary h2 { color: var(--amber); }
 .competitive { text-align: center; }
@@ -46,3 +47,4 @@ body.gaming-page { background: linear-gradient(155deg,#0b1020 0%,#0b101a 53%,#11
  .game-collection { padding-top: 32px; }
  .game-side-notes { margin-top: 38px; }
 }
+@media(max-width:760px) { body.gaming-page { background-attachment: scroll; } }
