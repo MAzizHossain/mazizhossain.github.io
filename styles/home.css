@@ -1,6 +1,6 @@
 .home-page { background-color: #0b121d; }
 .home-world { position: relative; isolation: isolate; width: 100%; max-width: none; margin: 0; overflow: hidden; background: transparent; }
-.home-hero { position: relative; min-height: min(760px, calc(100svh - 84px)); min-height: clamp(650px, calc(100svh - 84px), 790px); overflow: hidden; isolation: isolate; background: #121b2b url("../images/home/night-study.jpg") center center / cover no-repeat; }
+.home-hero { position: relative; min-height: min(760px, calc(100svh - 84px)); min-height: clamp(650px, calc(100svh - 84px), 790px); overflow: hidden; isolation: isolate; background: #121b2b url("../images/home/night-study.png") center center / cover no-repeat; }
 .home-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(8,14,23,.9) 0%, rgba(9,15,25,.78) 35%, rgba(9,15,25,.3) 62%, rgba(9,15,25,.04) 100%), linear-gradient(0deg, rgba(9,14,22,.58), transparent 28%); }
 .home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; border: 1px solid rgba(177,192,213,.08); pointer-events: none; }
 .room-light { position: absolute; z-index: -1; width: 44vw; height: 44vw; right: 4%; top: 4%; border-radius: 50%; background: radial-gradient(circle,rgba(62,126,157,.12),transparent 68%); filter: blur(18px); }
