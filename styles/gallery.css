@@ -1,0 +1,29 @@
+/* Gallery: a quiet photo wall with captions kept close to each memory */
+body.gallery-page-body { background: linear-gradient(145deg,#0b121c 0%,#101720 55%,#0a111a 100%); background-attachment: fixed; }
+.gallery-page { max-width: calc(var(--measure) + 144px); width: 100%; margin: 0 auto; padding: clamp(64px,7vw,104px) clamp(22px,4vw,72px) 110px; }
+.gallery-page { position: relative; isolation: isolate; }
+.gallery-intro { max-width: 1000px; margin: 0 auto 40px; padding: 0 0 22px; border-bottom: 1px solid rgba(130,212,224,.35); text-align: center; }
+.gallery-intro h1 { margin-bottom: 10px; text-align: center; }
+.gallery-intro > p { margin: 0 auto; text-align: center; }
+.gallery-grid { display: grid; max-width: var(--measure); grid-template-columns: repeat(4,minmax(0,1fr)); align-items: start; gap: 18px; }
+.gallery-item { display: block; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.gallery-item img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; cursor: zoom-in; filter: saturate(.86); transition: filter .2s; }
+.gallery-item img:hover { filter: saturate(1.04) brightness(1.05); }
+.gallery-caption { display: block; padding: 10px 0 0; }
+.gallery-caption h2 { margin: 0 0 8px; color: #e9edf4; font: 600 19px/1.45 var(--body); }
+.gallery-caption p { margin: 0; color: #b1bdca; font: 15px/1.65 var(--body); text-align: justify; }
+.gallery-year-row { display: flex; min-height: 19px; align-items: center; gap: 10px; margin-top: 10px; }
+.guess-year { padding: 0; border: 0; background: transparent; color: var(--cyan); cursor: pointer; font: 12px var(--body); }
+.guess-year:hover { color: var(--amber); }
+.guess-year-icon { padding-left: 5px; }
+.gallery-year { color: var(--amber); font: 11px/1.5 var(--body); }
+.lightbox[hidden] { display: none; }
+.lightbox { position: fixed; z-index: 30; inset: 0; display: grid; place-items: center; padding: 48px; background: rgba(4,8,14,.96); opacity: 0; visibility: hidden; transition: opacity .16s, visibility 0s linear .16s; }
+.lightbox.active { opacity: 1; visibility: visible; transition-delay: 0s; }
+.lightbox img { max-width: min(92vw,1200px); max-height: 84vh; object-fit: contain; }
+.lightbox-close { position: absolute; top: 17px; right: 24px; border: 0; background: transparent; color: #eef3f8; cursor: pointer; font-size: 35px; }
+.lightbox-close:focus-visible,.guess-year:focus-visible,.nav-links a:focus-visible,.room:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.lightbox-open { overflow: hidden; }
+@media (max-width: 1050px) { .gallery-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; } }
+@media (max-width: 760px) { .gallery-page { padding-top: 58px; }.gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; } }
+@media (max-width: 560px) { .gallery-page { padding: 58px 17px 85px; }.gallery-grid { grid-template-columns: 1fr; }.gallery-intro { margin-bottom: 25px; }.lightbox { padding: 20px; } }

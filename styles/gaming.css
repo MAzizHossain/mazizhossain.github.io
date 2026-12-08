@@ -1,0 +1,48 @@
+/* Gaming den: a broad screen-lit feature followed by editorial shelf notes */
+body.gaming-page { background: linear-gradient(155deg,#0b1020 0%,#0b101a 53%,#11121d 100%); background-attachment: fixed; }
+.gaming-page p { text-align: justify; }
+.game-den { position: relative; isolation: isolate; max-width: none; }
+.game-intro { position: relative; padding: 0 0 30px; overflow: hidden; text-align: center; }
+.game-intro .section-kicker { position: relative; z-index: 1; }
+.game-intro .page-title { position: relative; z-index: 1; margin-top: 0; }
+.game-intro .page-title em { color: #b5afe0; }
+.game-intro .page-intro { position: relative; z-index: 1; max-width: 72ch; margin-right: auto; margin-left: auto; }
+.featured-game { position: relative; display: grid; grid-template-columns: 42% 58%; min-height: 330px; margin-top: 10px; border-block: 1px solid rgba(165,166,207,.28); background: linear-gradient(110deg,rgba(32,35,56,.8),rgba(17,24,36,.38)); overflow: hidden; }
+.feature-copy { position: relative; z-index: 2; align-self: center; padding: 55px 20px 36px; text-align: center; }
+.feature-copy h2 { margin: 0 0 12px; font: 500 39px var(--body); }
+.feature-copy h2 em { color: var(--amber); }
+.feature-copy p { margin: 0; color: #c3ccd6; font-size: 16px; line-height: 1.85; }
+.game-scribble { display: block; margin: 11px 0 0 55%; color: var(--amber); font: italic 14px var(--cursive); transform: rotate(-4deg); }
+.feature-visual { position: relative; min-height: 310px; height: 100%; margin: 0; overflow: hidden; background: #202638; }
+.feature-visual img { display: block; width: 100%; height: 100%; min-height: 310px; object-fit: cover; }
+.game-collection { max-width: var(--measure); padding-top: 43px; }
+.collection-heading { display: flex; justify-content: center; align-items: baseline; gap: 20px; padding-bottom: 13px; border-bottom: 1px solid var(--line); text-align: center; }
+.collection-heading h2 { margin: 0; font: 500 24px var(--body); }
+.game-entry { display: block; padding: 19px 2px; border-bottom: 1px solid var(--line); }
+.game-entry h3 { margin: 0 0 6px; font: 600 18px/1.4 var(--body); text-align: center; }
+.game-entry p,.game-side-notes p { max-width: 92ch; margin: 0; color: #bcc7d2; font-size: 16px; line-height: 1.75; }
+.short-entry { padding-block: 14px; }
+.game-side-notes { display: grid; max-width: var(--measure); grid-template-columns: .75fr 1.25fr; gap: 8%; margin-top: 53px; padding-top: 0; }
+.honorary { align-self: start; padding: 16px 0 18px; text-align: center; }
+.honorary h2,.competitive h2 { margin: 0 0 9px; font: 500 24px var(--body); }
+.honorary h2 { color: var(--amber); }
+.competitive { text-align: center; }
+.competitive article { padding: 15px 0; border-top: 1px solid var(--line); text-align: center; }
+.competitive article > span { display: block; }
+.competitive article > span { color: #b8b7d4; font: 12px/1.5 var(--body); letter-spacing: .07em; }
+.competitive article h3 { margin: 4px 0 5px; font: 600 17px/1.45 var(--body); }
+@media(max-width:820px) {
+ .featured-game { grid-template-columns: 1fr; }
+ .feature-copy { padding: 49px 19px 20px; }
+ .feature-visual { min-height: 230px; }
+ .feature-visual img { min-height: 230px; }
+ .game-side-notes { grid-template-columns: 1fr; gap: 32px; }
+}
+@media(max-width:560px) {
+ .game-den { padding-right: 18px; padding-left: 18px; }
+ .feature-copy { padding: 38px 4px 20px; }
+ .feature-copy h2 { font-size: clamp(30px, 9vw, 39px); }
+ .feature-copy p,.game-entry p,.game-side-notes p { font-size: 15px; line-height: 1.7; }
+ .game-collection { padding-top: 32px; }
+ .game-side-notes { margin-top: 38px; }
+}

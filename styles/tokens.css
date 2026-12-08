@@ -1,0 +1,17 @@
+:root {
+  color-scheme: dark;
+  --ink: #e9edf4;
+  --muted: #aab5c3;
+  --quiet: #778597;
+  --midnight: #0a1019;
+  --charcoal: #101720;
+  --indigo: #20263a;
+  --surface: #141d2a;
+  --line: rgba(166, 185, 211, .18);
+  --amber: #efbd7e;
+  --cyan: #82d4e0;
+  --teal: #7bc1b0;
+  --body: "DM Sans", Arial, sans-serif;
+  --cursive: "Playfair Display", Georgia, serif;
+  --measure: 80rem;
+}
