@@ -4,12 +4,12 @@ A small static personal website about research, reading, games, photography, and
 
 ## Pages
 
-- `index.html` — personal homepage and current research note
-- `publications.html` — publication archive rendered from `publications.json`, with year filters
-- `teaching.html` — reading list
-- `gaming.html` — personal game collection
-- `gallery.html` — photo collection with year reveals and an accessible lightbox
-- `contact.html` — email and social links
+- `index.html` - personal homepage and current research note
+- `publications.html` - static publication archive with direct DOI links
+- `teaching.html` - reading list
+- `gaming.html` - personal game collection
+- `gallery.html` - photo collection with year reveals and an accessible lightbox
+- `contact.html` - email and social links
 
 ## Structure
 

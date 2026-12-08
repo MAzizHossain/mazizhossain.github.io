@@ -1,12 +1,11 @@
-.home-page { background-color: #09111d; background-image: radial-gradient(ellipse at 82% 12%,rgba(41,83,121,.2),transparent 31%),radial-gradient(ellipse at 8% 39%,rgba(91,61,74,.13),transparent 32%),linear-gradient(180deg,#0b1421 0%,#0a111b 54%,#101923 100%); background-attachment: fixed; }
-.home-world { position: relative; isolation: isolate; width: 100%; max-width: none; margin: 0; overflow: hidden; background: radial-gradient(ellipse at 84% 25%,rgba(47,104,129,.06),transparent 27%); }
-.home-world::before { content: ""; position: absolute; z-index: -1; inset: 700px 0 0; pointer-events: none; background: radial-gradient(ellipse at 82% 4%,rgba(63,121,150,.13),transparent 30%),radial-gradient(ellipse at 9% 38%,rgba(156,112,72,.1),transparent 29%),linear-gradient(180deg,rgba(15,23,34,.03),rgba(6,12,20,.24)); }
+.home-page { background-color: #0b121d; }
+.home-world { position: relative; isolation: isolate; width: 100%; max-width: none; margin: 0; overflow: hidden; background: transparent; }
 .home-hero { position: relative; min-height: min(760px, calc(100svh - 84px)); min-height: clamp(650px, calc(100svh - 84px), 790px); overflow: hidden; isolation: isolate; background: #121b2b url("../images/home/night-study.jpg") center center / cover no-repeat; }
 .home-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(8,14,23,.9) 0%, rgba(9,15,25,.78) 35%, rgba(9,15,25,.3) 62%, rgba(9,15,25,.04) 100%), linear-gradient(0deg, rgba(9,14,22,.58), transparent 28%); }
 .home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; border: 1px solid rgba(177,192,213,.08); pointer-events: none; }
 .room-light { position: absolute; z-index: -1; width: 44vw; height: 44vw; right: 4%; top: 4%; border-radius: 50%; background: radial-gradient(circle,rgba(62,126,157,.12),transparent 68%); filter: blur(18px); }
 .hero-copy { position: relative; z-index: 1; width: min(760px, 56%); padding: clamp(55px,8vw,105px) 0 90px clamp(38px,6.5vw,124px); text-align: center; }
-.section-kicker { color: #a3b3c5; font: 11px/1.5 var(--body); letter-spacing: .1em; }
+.section-kicker { color: #a3b3c5; font: 13px/1.5 var(--body); letter-spacing: .1em; }
 .room-number { color: #a3b3c5; font: 11px/1.5 var(--body); letter-spacing: .1em; }
 .hero-greeting { margin: 38px 0 10px; color: #d2d2cc; font: italic 22px/1.5 var(--cursive); }
 .hero-copy h1 { margin: 0 0 24px; color: #f2f0e9; font: 500 clamp(48px,6vw,76px)/.99 var(--body); letter-spacing: -.055em; }
@@ -28,8 +27,9 @@
 .portrait-frame img { display: block; width: 100%; height: auto; border-radius: 22px; filter: none; }
 .section-wrap { width: min(calc(100% - clamp(48px,14vw,180px)),var(--measure)); margin-inline: auto; }
 .dispatch { padding: 42px 0 46px; border-bottom: 1px solid var(--line); }
-.section-kicker { color: #91a3b7; font-size: 11px; }
+.section-kicker { color: #91a3b7; font-size: 13px; }
 .section-kicker span { margin-left: 8px; color: #9eacbb; }
+.open-doors-kicker span { margin-left: 0; }
 .dispatch-grid { display: grid; grid-template-columns: minmax(300px,.55fr) minmax(0,1fr); gap: clamp(24px,3vw,46px); margin-top: 13px; }
 .dispatch h2 { margin: 0; font: 500 clamp(28px,4vw,43px)/1.2 var(--body); letter-spacing: -.025em; }
 .dispatch h2 em { color: var(--cyan); }
