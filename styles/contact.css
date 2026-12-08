@@ -1,0 +1,31 @@
+/* Contact: a calm closing scene with the email address as the clear next step */
+.contact-room { position: relative; display: grid; min-height: calc(100svh - 132px); width: 100%; max-width: none; margin: 0; align-items: start; overflow: hidden; isolation: isolate; }
+.contact-atmosphere { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 72% 45%,rgba(36,96,120,.14),transparent 43%),linear-gradient(130deg,#0b121d,#101724 56%,#111522); }
+.contact-atmosphere::before { content: ""; position: absolute; width: 390px; height: 390px; top: 17%; right: 9%; border: 1px solid rgba(130,212,224,.13); border-radius: 50%; box-shadow: 0 0 0 38px rgba(130,212,224,.025),0 0 0 89px rgba(130,212,224,.018); }
+.contact-atmosphere span { position: absolute; display: block; width: 2px; height: 2px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 13px 3px rgba(239,189,126,.42); }
+.contact-atmosphere span:nth-child(1){top:24%;right:32%}.contact-atmosphere span:nth-child(2){top:62%;right:17%;background:var(--cyan);box-shadow:0 0 13px 3px rgba(130,212,224,.42)}.contact-atmosphere span:nth-child(3){top:39%;right:10%}
+.contact-content { position: relative; width: min(900px,82%); margin: 0 auto; padding: calc(clamp(64px,7vw,104px) - 52px) 0 100px; text-align: center; }
+.contact-content .section-kicker { margin: 0 0 24px; line-height: 1.4; }
+.contact-content .contact-kicker { color: var(--amber); font: 600 20px/1.4 var(--body); letter-spacing: 0; }
+.contact-content h1 { margin-bottom: 17px; }
+.contact-content h1 em { color: var(--cyan); }
+.contact-intro { max-width: 62ch; margin: 0 0 38px; color: #c0cad5; font-size: 18px; line-height: 1.8; }
+.email-address { display: inline-flex; max-width: 100%; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 15px; padding-bottom: 8px; border-bottom: 1px solid rgba(130,212,224,.45); color: #e1e9ee; font: 600 clamp(16px,3vw,24px) var(--body); overflow-wrap: anywhere; }
+.email-address span { color: var(--amber); font: 15px var(--body); }
+.contact-links { width: min(440px,100%); margin: 47px auto 0; border-top: 1px solid var(--line); }
+.contact-links a { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 14px 2px; border-bottom: 1px solid var(--line); color: #cad4de; font: 14px var(--body); text-align: center; }
+.contact-links a b { color: var(--cyan); font-weight: 400; }
+.contact-links a:hover { color: var(--cyan); }
+.signoff { margin: 29px 0 0; color: #aab7c5; font: italic 16px/1.5 var(--cursive); }
+.signoff span { margin-left: 7px; color: var(--amber); }
+@media(max-width:760px) {
+ .contact-room { min-height: calc(100svh - 132px); }
+ .contact-content { width: auto; margin: 0 24px; padding: 6px 0 65px; }
+ .contact-atmosphere::before { width: 260px; height: 260px; top: 19%; right: -95px; }
+ .contact-intro { font-size: 17px; }
+}
+@media(max-width:380px) {
+ .contact-content { margin-inline: 17px; }
+ .contact-content .contact-kicker { font-size: 18px; }
+ .contact-links { margin-top: 34px; }
+}
